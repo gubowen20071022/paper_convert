@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\begin{document}
+	itle{ {{ title }} }
+\maketitle
+
+{% for p in pages %}
+\section*{Page {{ loop.index }}}
+\begin{verbatim}
+{{ p | latex_escape }}
+\end{verbatim}
+{% endfor %}
+
+\end{document}
